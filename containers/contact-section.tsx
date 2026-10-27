@@ -91,6 +91,25 @@ export default function ContactSection() {
           <IconDownload className="w-4 h-4" />
           Download resume (PDF)
         </a>
+
+        {/* ChefLens app pages */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-gray-400">
+          <a href="/cheflens" className="hover:text-gray-700 transition-colors">
+            ChefLens app
+          </a>
+          <a
+            href="/cheflens/privacy"
+            className="hover:text-gray-700 transition-colors"
+          >
+            ChefLens Privacy Policy
+          </a>
+          <a
+            href="/cheflens/terms"
+            className="hover:text-gray-700 transition-colors"
+          >
+            ChefLens Terms of Use
+          </a>
+        </div>
       </div>
     </section>
   );
