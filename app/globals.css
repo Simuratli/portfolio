@@ -1,237 +1,231 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@custom-variant dark (&:is(.dark *));
-
+/* ───────────── Simuratli98 design tokens ───────────── */
 @theme inline {
-  --animate-marquee: marquee 24s linear infinite;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+  --font-pixel: var(--font-pixelify), Tahoma, sans-serif;
+  --font-mono: "Courier New", ui-monospace, monospace;
+
+  --color-desktop: #008080;
+  --color-face: #c0c0c0;
+  --color-light: #dfdfdf;
+  --color-shade: #808080;
+  --color-dark: #0a0a0a;
+  --color-navy: #000080;
+  --color-sky: #1084d0;
+  --color-link: #0000ee;
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+/* Bevels: the four-line 3D borders that make up the whole look. */
+@utility bevel-raised {
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+}
+@utility bevel-window {
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080,
+    inset 2px 2px #ffffff;
+}
+@utility bevel-sunken {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a;
+}
+@utility bevel-pressed {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #808080;
+}
+@utility bevel-thin-sunken {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #808080;
+}
+@utility bevel-thin-raised {
+  box-shadow:
+    inset -1px -1px #808080,
+    inset 1px 1px #ffffff;
+}
+/* The checkerboard used for pressed taskbar buttons and scrollbar tracks. */
+@utility dither {
+  background-color: #dfdfdf;
+  background-image: conic-gradient(
+    #c0c0c0 25%,
+    #ffffff 0 50%,
+    #c0c0c0 0 75%,
+    #ffffff 0
+  );
+  background-size: 2px 2px;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+@layer components {
+  .btn98 {
+    @apply bevel-raised bg-face text-black inline-flex min-h-[26px] min-w-[75px] items-center justify-center gap-1.5 px-3 text-[13px] select-none;
+  }
+  .btn98:not(:disabled):active,
+  .btn98[aria-pressed="true"],
+  .btn98[aria-expanded="true"] {
+    @apply bevel-pressed;
+    padding-top: 1px;
+    padding-left: calc(var(--spacing) * 3 + 1px);
+  }
+  .btn98:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -5px;
+  }
+  .btn98:disabled {
+    color: #808080;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .field98 {
+    @apply bevel-sunken bg-white text-black;
+    padding: 2px;
+  }
+  .field98:is(input, textarea) {
+    @apply px-1.5 py-1 text-[13px] outline-none;
+  }
+
+  .titlebar {
+    @apply flex h-[22px] shrink-0 items-center gap-1 px-[3px] text-[13px] font-bold text-white;
+    background: linear-gradient(90deg, #000080, #1084d0);
+  }
+  .titlebar-inactive {
+    color: #dfdfdf;
+    background: linear-gradient(90deg, #808080, #b5b5b5);
+  }
+
+  /* Win98 group box: etched 2px frame with its title sitting on the line. */
+  .group98 {
+    border: 1px solid #808080;
+    box-shadow:
+      1px 1px #ffffff,
+      inset 1px 1px #ffffff;
+    @apply px-3 pt-2 pb-3;
+  }
+  .group98 > legend {
+    @apply bg-face px-1 text-[13px];
+  }
+
+  .link98 {
+    @apply text-link underline underline-offset-2;
+  }
+  .link98:visited {
+    color: #551a8b;
+  }
+
+  .separator98 {
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid #ffffff;
+  }
+
+  /* Rich text coming from Sanity (Portable Text). */
+  .prose98 {
+    @apply text-[14px] leading-relaxed;
+  }
+  .prose98 p + p {
+    @apply mt-2;
+  }
+  .prose98 ul {
+    @apply mt-1 list-[square] space-y-1 pl-5;
+  }
+  .prose98 ol {
+    @apply mt-1 list-decimal space-y-1 pl-5;
+  }
+  .prose98 h2 {
+    @apply mt-5 mb-1 text-[15px] font-bold;
+  }
+  .prose98 a {
+    @apply text-link underline;
+  }
+  .prose98 strong {
+    @apply font-bold;
+  }
 }
 
-/* Custom scrollbar */
+/* Desktop windows: free-floating from md up, stacked in the page below it.
+   The clamps keep a window on screen whatever size the viewport is. */
+@media (width >= 48rem) {
+  .win-float {
+    position: absolute;
+    left: clamp(8px, var(--x), calc(100vw - var(--w) - 8px));
+    top: clamp(8px, var(--y), calc(100dvh - 48px - var(--h)));
+    width: min(var(--w), calc(100vw - 16px));
+    height: min(var(--h), calc(100dvh - 56px));
+  }
+  .win-max {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* ───────────── Base ───────────── */
+html {
+  @apply bg-desktop;
+}
+body {
+  @apply bg-desktop font-sans text-[13px] text-black antialiased;
+}
+::selection {
+  @apply bg-navy text-white;
+}
+
+/* Win98 scrollbars (Chromium / Safari). */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 16px;
+  height: 16px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  @apply dither;
 }
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.82 0 0);
-  border-radius: 9999px;
+  @apply bevel-raised bg-face;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.65 0 0);
+::-webkit-scrollbar-corner {
+  @apply bg-face;
 }
-* {
-  scrollbar-width: thin;
-  scrollbar-color: oklch(0.82 0 0) transparent;
+::-webkit-scrollbar-button:single-button {
+  @apply bevel-raised bg-face;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-position: center;
 }
-
-@layer base {
+::-webkit-scrollbar-button:single-button:active {
+  @apply bevel-pressed;
+}
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M3 0h1v7H3V6H2V5H1V4H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1H3v1H2v1H1v1H0z'/%3E%3C/svg%3E");
+}
+/* Firefox: only where ::-webkit-scrollbar is unsupported, because setting
+   scrollbar-color makes Chromium ignore the rules above. */
+@supports not selector(::-webkit-scrollbar) {
   * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
+    scrollbar-color: #c0c0c0 #dfdfdf;
   }
 }
 
-/* Smooth transitions for fun mode morphing */
-section,
-nav {
-  transition: background-color 0.45s ease;
-}
-
-/* ===== FUN MODE ===== */
-
-/* Alternating section backgrounds */
-.fun-mode section:nth-of-type(odd) {
-  background-color: #fdf4ff !important;
-}
-.fun-mode section:nth-of-type(even) {
-  background-color: #f0f4ff !important;
-}
-
-/* Hero h1: violet → pink → amber gradient */
-.fun-mode h1 {
-  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Section h2: violet → pink gradient */
-.fun-mode h2 {
-  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Uppercase label spans & h3 labels */
-.fun-mode span[class*="tracking-widest"],
-.fun-mode h3[class*="tracking-widest"] {
-  color: #a855f7 !important;
-}
-
-/* Cards */
-.fun-mode .rounded-2xl {
-  border-color: #d8b4fe !important;
-  box-shadow: 0 4px 24px rgba(168, 85, 247, 0.12) !important;
-  transition:
-    border-color 0.45s ease,
-    box-shadow 0.45s ease;
-}
-
-/* Navbar */
-.fun-mode nav {
-  border-bottom: 2px solid #e879f9;
-  background-color: rgba(253, 244, 255, 0.96) !important;
-}
-
-/* Marquee bar */
-.fun-mode [data-marquee] {
-  background: linear-gradient(90deg, #8b5cf6, #ec4899, #f97316) !important;
-  border-color: transparent !important;
-  transition: background 0.45s ease;
-}
-
-/* Marquee text + dot */
-.fun-mode [data-marquee] span {
-  color: #fff !important;
-}
-
-/* Tech / skill tags */
-.fun-mode .bg-gray-100 {
-  background-color: #ede9fe !important;
-  color: #6d28d9 !important;
-}
-
-/* Floating switch button in fun mode */
-.fun-mode button[aria-label*="Switch"] {
-  background: linear-gradient(135deg, #f5f3ff, #fdf4ff) !important;
-  border-color: #c4b5fd !important;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3) !important;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
 }

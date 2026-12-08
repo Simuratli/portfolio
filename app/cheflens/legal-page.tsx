@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Navbar from "@/components/navbar";
+import PageShell from "@/components/win98/page-shell";
+import { WindowBody } from "@/components/win98/window-frame";
 
 export const SUPPORT_EMAIL = "simuratli@gmail.com";
 // Bump whenever the text of the ChefLens pages changes.
@@ -14,7 +15,7 @@ const LINKS = [
 
 export function Contact() {
   return (
-    <a href={`mailto:${SUPPORT_EMAIL}`} className="text-gray-900 underline">
+    <a href={`mailto:${SUPPORT_EMAIL}`} className="link98">
       {SUPPORT_EMAIL}
     </a>
   );
@@ -25,40 +26,28 @@ export default function LegalPage({
   children,
 }: Readonly<{ title: string; children: React.ReactNode }>) {
   return (
-    <main>
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
-
-      <div className="pt-14.25 min-h-dvh bg-gray-50">
-        <article className="max-w-3xl mx-auto px-6 py-16 md:py-24 text-sm md:text-base text-gray-600 leading-relaxed [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-lg [&_h2]:md:text-xl [&_h2]:font-bold [&_h2]:text-gray-950 [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_li]:mt-2 [&_p]:mt-3 [&_strong]:text-gray-900">
-          <span className="text-xs font-semibold tracking-widest text-gray-400 uppercase">
+    <PageShell
+      title={`ChefLens — ${title}`}
+      icon="fridge"
+      width="max-w-3xl"
+      statusBar={[`Last updated ${LAST_UPDATED}`]}
+    >
+      <nav aria-label="ChefLens pages" className="flex flex-wrap gap-1 px-1 pb-[3px]">
+        {LINKS.map((link) => (
+          <Link key={link.href} href={link.href} className="btn98 min-w-0! px-2!">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+      <WindowBody className="field98">
+        <article className="px-5 py-6 text-[14px] leading-relaxed md:px-8 [&_a]:text-link [&_a]:underline [&_h2]:mt-7 [&_h2]:mb-2 [&_h2]:text-[16px] [&_h2]:font-bold [&_li]:mt-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mt-3 [&_strong]:font-bold [&_ul]:list-[square] [&_ul]:pl-5">
+          <p className="mt-0! text-[12px] font-bold tracking-widest text-[#555] uppercase">
             ChefLens
-          </span>
-
-          <h1 className="mt-3 text-3xl md:text-5xl font-bold text-gray-950 leading-none tracking-tight">
-            {title}
-          </h1>
-
-          <p className="mt-4 text-xs text-gray-400 font-mono">
-            LAST UPDATED {LAST_UPDATED.toUpperCase()}
           </p>
-
-          <div className="mt-8">{children}</div>
-
-          <nav className="mt-16 pt-8 border-t border-gray-200 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-            {LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-gray-500 hover:text-gray-900 transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          <h1 className="mt-1 font-pixel text-3xl leading-tight">{title}</h1>
+          <div className="mt-4">{children}</div>
         </article>
-      </div>
-    </main>
+      </WindowBody>
+    </PageShell>
   );
 }

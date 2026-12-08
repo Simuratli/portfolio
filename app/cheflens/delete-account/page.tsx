@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import LegalPage, { Contact } from "../legal-page";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Delete your ChefLens account",
-};
+  description:
+    "How to delete your ChefLens account and its data, in the app or by email, and what gets deleted.",
+  path: "/cheflens/delete-account",
+});
 
 export default function ChefLensDeleteAccountPage() {
   return (
