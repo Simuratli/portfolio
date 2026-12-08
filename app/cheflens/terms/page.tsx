@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import LegalPage, { Contact } from "../legal-page";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ChefLens Terms of Use",
-};
+  description:
+    "Terms for using the ChefLens app: AI recipe results, food safety, accounts and Google Play subscriptions.",
+  path: "/cheflens/terms",
+});
 
 export default function ChefLensTermsPage() {
   return (

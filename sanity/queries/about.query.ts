@@ -14,7 +14,7 @@ export const aboutQuery = groq`
     gmail,
     linkedin,
     github,
-    image,
+    image { asset-> { url } },
     number,
     cv {
       asset-> { url }

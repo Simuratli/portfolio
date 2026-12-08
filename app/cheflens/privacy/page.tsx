@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import LegalPage, { Contact } from "../legal-page";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ChefLens Privacy Policy",
-};
+  description:
+    "What data the ChefLens app collects, why, who it is shared with, how long it is kept and how to delete it.",
+  path: "/cheflens/privacy",
+});
 
 export default function ChefLensPrivacyPage() {
   return (
@@ -98,7 +103,7 @@ export default function ChefLensPrivacyPage() {
         all of its data from <strong>Profile &rarr; Delete account</strong>{" "}in
         the app. You can also ask us to access, correct or delete your data by
         writing to <Contact />. See{" "}
-        <a href="/cheflens/delete-account" className="text-gray-900 underline">
+        <a href="/cheflens/delete-account" className="link98">
           how to delete your account
         </a>
         .

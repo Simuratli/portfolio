@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
 import LegalPage, { Contact } from "./legal-page";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "ChefLens: AI Fridge Recipes",
   description:
-    "Snap a photo of your fridge and get recipes you can cook with what you already have.",
-};
+    "ChefLens is an Android app: snap a photo of your fridge and get step-by-step recipes you can cook with what you already have.",
+  path: "/cheflens",
+});
 
 export default function ChefLensPage() {
   return (
@@ -23,7 +26,7 @@ export default function ChefLensPage() {
           href="https://play.google.com/store/apps/details?id=com.cheflens.app"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gray-900 underline"
+          className="link98"
         >
           Google Play
         </a>
@@ -33,11 +36,11 @@ export default function ChefLensPage() {
       <h2>Your data</h2>
       <p>
         Read how ChefLens handles your data in the{" "}
-        <a href="/cheflens/privacy" className="text-gray-900 underline">
+        <a href="/cheflens/privacy" className="link98">
           Privacy Policy
         </a>
         , and the rules for using the app in the{" "}
-        <a href="/cheflens/terms" className="text-gray-900 underline">
+        <a href="/cheflens/terms" className="link98">
           Terms of Use
         </a>
         .

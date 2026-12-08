@@ -18,10 +18,7 @@ export interface SanityAbout {
   cv: {
     asset: { url: string };
   } | null;
-  image: {
-    asset: { _ref: string };
-    hotspot?: boolean;
-  };
+  image: { asset: { url: string } } | null;
 }
 
 // ─── Status union keeps loading states explicit and type-safe ────────────────
@@ -56,7 +53,8 @@ export interface SanityExperience {
 export interface SanityProject {
   _id: string;
   name: string;
-  slug: { current: string };
+  /** Can be missing when the slug was never generated in the studio. */
+  slug: { current: string } | null;
   description: PortableTextBlock[];
   smallDescription: string;
   detailedDescription: PortableTextBlock[];

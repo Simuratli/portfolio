@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simuratli98: Eljan Simuratli's portfolio
 
-## Getting Started
+Personal portfolio of Eljan Simuratli, Senior Frontend Engineer, styled as a
+late-90s desktop. Content comes from Sanity; pages are rendered on the server so
+search engines see everything.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
+- Sanity (project `0usd471r`, dataset `production`) for all portfolio content
+- OpenAI for the "Ask Eljan" chat
+- Vercel Analytics and Speed Insights
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in OPENAI_API_KEY
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | Required | What it does |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | no | Public URL used for canonical links, sitemap and Open Graph. Defaults to `https://simuratli.com`. |
+| `OPENAI_API_KEY` | for chat | Enables `/api/chat`. Without it the chat says it is switched off. |
+| `OPENAI_MODEL` | no | OpenAI model for the chat. Defaults to `gpt-4o-mini`. |
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+| Path | Contents |
+| --- | --- |
+| `app/page.tsx` | The desktop: fetches Sanity data and defines the windows and icons. |
+| `containers/*-window.tsx` | What each desktop window shows. |
+| `components/win98/` | Desktop, windows, taskbar, Start menu, icons and the chat. |
+| `app/globals.css` | Design tokens and the bevel/button/window styles. |
+| `app/projects/[slug]` | One page per project, generated from Sanity slugs. |
+| `app/api/chat/route.ts` | Chat endpoint; streams the OpenAI answer. |
+| `lib/chat/context.ts` | Builds the knowledge the chat answers from. Swap this for RAG retrieval. |
+| `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` | SEO. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Every project needs a **slug** in Sanity to get its own page; without one the
+  card links straight to the live demo.
+- Pages refresh from Sanity at most once an hour (`revalidate = 3600`).
+- Years of experience are computed from the experience dates in Sanity.
